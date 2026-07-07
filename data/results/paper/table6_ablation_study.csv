@@ -1,0 +1,7 @@
+config,acc,prec,rec,f1,prauc
+"WB only (LR, no PCA)",0.652,0.652,0.652,0.652,0.691
+WB only (LR + PCA 150),0.684,0.676,0.705,0.69,0.689
+"BB only (Dense, Base NLI)",0.771,0.834,0.731,0.779,0.831
+"BB only (Hybrid, Base NLI)",0.821,0.867,0.783,0.823,0.874
+"BB only (Hybrid+Rerank, FT NLI)",0.874,0.912,0.829,0.869,0.842
+HRES Combined (Full System) *,0.885,0.908,0.857,0.882,0.88

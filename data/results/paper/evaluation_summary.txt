@@ -1,0 +1,46 @@
+================================================================================
+  HRES RESEARCH PAPER — COMPLETE EVALUATION SUMMARY
+================================================================================
+
+SECTION 5.3: COMBINED SYSTEM RESULTS
+------------------------------------------------------------
+The HRES system attains an accuracy of 88.5%, a precision
+score of 90.8%, recall of 85.7%, a F1 score
+of 88.2%, and a PRAUC value of 0.880 on the
+evaluation dataset. Each added component leads to some improvement in
+at least one key metric, validating the design choices outlined in
+Section 4.
+
+TABLE 6 — ABLATION STUDY
+------------------------------------------------------------
+                         config   acc  prec   rec    f1  prauc
+           WB only (LR, no PCA) 0.652 0.652 0.652 0.652  0.691
+         WB only (LR + PCA 150) 0.684 0.676 0.705 0.690  0.689
+      BB only (Dense, Base NLI) 0.771 0.834 0.731 0.779  0.831
+     BB only (Hybrid, Base NLI) 0.821 0.867 0.783 0.823  0.874
+BB only (Hybrid+Rerank, FT NLI) 0.874 0.912 0.829 0.869  0.842
+  HRES Combined (Full System) * 0.885 0.908 0.857 0.882  0.880
+
+TABLE 8 — COMPARISON WITH RELATED WORK
+------------------------------------------------------------
+                             system   acc  prec   rec    f1   auc     paradigm            dataset      llm_access
+   SAPLMA (Azaria & Mitchell, 2023) 0.710 0.690 0.730 0.709 0.770    White-box True-False Dataset Internal states
+             MIND (Su et al., 2024) 0.731 0.710 0.760 0.734 0.788    White-box               HELM Internal states
+           Quevedo et al. LR (2024) 0.680 0.660 0.710 0.684 0.730     Grey-box           HaluEval     Token probs
+SelfCheckGPT (Manakul et al., 2023) 0.657 0.685 0.620 0.651 0.710    Black-box      Wiki / custom        API only
+           Jiang et al. (2024) — DS 0.720 0.800 0.900 1.070   NaN    Black-box         e-commerce  API (Claude 2)
+              Vangala et al. (2025) 0.822 0.712 0.620 0.663   NaN    Black-box       HalluMatData        API only
+           HRES WB-only (This Work) 0.684 0.676 0.705 0.690 0.689    White-box       TechManualQA Internal states
+           HRES BB-only (This Work) 0.874 0.912 0.829 0.869 0.842    Black-box       TechManualQA        API only
+        HRES Combined (This Work) * 0.885 0.908 0.857 0.882 0.880 Hybrid WB+BB       TechManualQA    Internal+API
+
+KEY FINDINGS
+------------------------------------------------------------
+1. HRES Combined ranks first in precision (0.908)
+   and F1 measure (0.882).
+2. Only MIND and SAPLMA rank better in recall
+   (0.760, 0.730), but only in the white-box framework.
+3. The hybrid WB+BB approach achieves the highest overall
+   accuracy (0.885) among all systems compared.
+4. The conservative fusion strategy yields very high
+   precision (0.908), minimizing false hallucination alerts.

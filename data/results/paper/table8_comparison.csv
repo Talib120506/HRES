@@ -1,0 +1,10 @@
+system,acc,prec,rec,f1,auc,paradigm,dataset,llm_access
+"SAPLMA (Azaria & Mitchell, 2023)",0.71,0.69,0.73,0.709,0.77,White-box,True-False Dataset,Internal states
+"MIND (Su et al., 2024)",0.731,0.71,0.76,0.734,0.788,White-box,HELM,Internal states
+Quevedo et al. LR (2024),0.68,0.66,0.71,0.684,0.73,Grey-box,HaluEval,Token probs
+"SelfCheckGPT (Manakul et al., 2023)",0.657,0.685,0.62,0.651,0.71,Black-box,Wiki / custom,API only
+Jiang et al. (2024) — DS,0.72,0.8,0.9,1.07,,Black-box,e-commerce,API (Claude 2)
+Vangala et al. (2025),0.822,0.712,0.62,0.663,,Black-box,HalluMatData,API only
+HRES WB-only (This Work),0.684,0.676,0.705,0.69,0.689,White-box,TechManualQA,Internal states
+HRES BB-only (This Work),0.874,0.912,0.829,0.869,0.842,Black-box,TechManualQA,API only
+HRES Combined (This Work) *,0.885,0.908,0.857,0.882,0.88,Hybrid WB+BB,TechManualQA,Internal+API
